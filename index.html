@@ -36,10 +36,38 @@ header{padding:22px 0 18px;display:flex;align-items:center;justify-content:space
 .visual:after{content:"";position:absolute;width:125px;height:125px;border:1px solid #ffffff18;border-radius:50%}
 .card h3{font-size:16px;margin:13px 0 5px}
 .desc{color:var(--muted);font-size:12px;min-height:34px}
-.price{font-size:16px;font-weight:700;margin:12px 0;line-height:1.6}
-.price small{display:block;font-size:12px;color:var(--muted);font-weight:400}
+
+/* Красивые плашки цен */
+.price-box{
+ background:linear-gradient(135deg,#202a40,#151b29);
+ border:1px solid #394968;
+ border-radius:14px;
+ padding:12px 13px;
+ margin:12px 0;
+}
+.price-box-title{
+ color:#aab9ee;
+ font-size:10px;
+ text-transform:uppercase;
+ letter-spacing:1.1px;
+ margin-bottom:7px;
+}
+.price-line{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:8px;
+ padding:4px 0;
+}
+.price-label{color:#aab2c5;font-size:11px}
+.price-value{color:#fff;font-size:16px;font-weight:750;white-space:nowrap}
+.price-divider{height:1px;background:#ffffff18;margin:5px 0}
+.price-note{color:#929db5;font-size:10px;margin-top:5px}
+.card .price-box{min-height:83px}
+.modal-price{margin:15px 0}
 .primary,.secondary{border:0;border-radius:12px;padding:12px 14px;font-weight:650}
 .primary{background:#e9edff;color:#101522}
+.primary:disabled{opacity:.6;cursor:wait}
 .secondary{background:#252a38;color:#edf0ff;border:1px solid #343a4b}
 .card .primary{width:100%}
 .section-title{display:flex;justify-content:space-between;align-items:end;margin-top:28px}
@@ -50,10 +78,12 @@ header{padding:22px 0 18px;display:flex;align-items:center;justify-content:space
 .empty{color:var(--muted);padding:10px 0}
 .cart-row{display:flex;justify-content:space-between;gap:10px;padding:11px 0;border-bottom:1px solid var(--line)}
 .cart-row small{display:block;color:var(--muted);line-height:1.6}
+.cart-row .price-box{min-width:190px;max-width:240px;margin:9px 0 0}
 .qty{display:flex;align-items:center;gap:8px}
 .qty button{background:#252a38;border:0;color:white;border-radius:8px;width:27px;height:27px}
 .total{display:flex;justify-content:space-between;gap:12px;font-size:17px;font-weight:750;margin:16px 0}
 .total-prices{text-align:right}
+.total-prices .price-box{min-width:210px;text-align:left}
 .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:15px}
 .field{width:100%;background:#0c0e14;border:1px solid var(--line);border-radius:11px;padding:12px;color:white;outline:none}
 .field.full{grid-column:1/-1}
@@ -71,19 +101,22 @@ footer{color:#747c8e;font-size:12px;text-align:center;padding:30px 0 10px}
 .option{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 15px}
 .option button{border:1px solid var(--line);background:#202431;color:white;padding:8px 11px;border-radius:10px}
 .option button.selected{border-color:#a9baff;background:#303b5b}
-.modal-price{background:#202431;border:1px solid #343a4b;border-radius:12px;padding:12px;margin:14px 0;font-weight:700;line-height:1.8}
 @media(max-width:560px){
-.wrap{padding-left:14px;padding-right:14px}
-.hero{padding-top:29px}
-.form-grid{grid-template-columns:1fr}
-.field.full{grid-column:auto}
-.visual{height:135px}
-.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
-.card{padding:10px}
-.visual{font-size:52px}
-.card h3{font-size:14px}
-.desc{font-size:11px}
-.price{font-size:14px}
+ .wrap{padding-left:14px;padding-right:14px}
+ .hero{padding-top:29px}
+ .form-grid{grid-template-columns:1fr}
+ .field.full{grid-column:auto}
+ .visual{height:135px}
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ .card{padding:10px}
+ .visual{font-size:52px}
+ .card h3{font-size:14px}
+ .desc{font-size:11px}
+ .price-value{font-size:14px}
+ .price-label{font-size:10px}
+ .cart-row{flex-wrap:wrap}
+ .cart-row .price-box{min-width:170px}
+ .total-prices .price-box{min-width:170px}
 }
 </style>
 </head>
@@ -149,9 +182,6 @@ const MEMORY_STEP_RUB = 5000;
 
 const CATEGORIES=["Все","iPhone","MacBook","AirPods","Apple Watch","iPad","Аксессуары"];
 
-// Цены из твоего прайса.
-// capacities перечислены от минимальной памяти к максимальной.
-// Каждая следующая память добавляет 5 000 ₽ и 27 050 ₸.
 const iphoneModels = [
  {name:"iPhone 15",rub:30000,kzt:162300,capacities:["128 ГБ","256 ГБ","512 ГБ"]},
  {name:"iPhone 16e",rub:25000,kzt:135250,capacities:["128 ГБ","256 ГБ","512 ГБ"]},
@@ -167,8 +197,8 @@ const iphoneModels = [
  {name:"iPhone 16 Pro Max",rub:70000,kzt:378700,capacities:["256 ГБ","512 ГБ","1 ТБ"]},
  {name:"iPhone 17 Pro",rub:70000,kzt:378700,capacities:["256 ГБ","512 ГБ","1 ТБ"]},
  {name:"iPhone 17 Pro Max",rub:80000,kzt:432800,capacities:["256 ГБ","512 ГБ","1 ТБ"]},
- {name:"iPhone 18 Pro",rub:90000,kzt:486900,capacities:["256 ГБ","512 ГБ","1 ТБ"]},
- {name:"iPhone 18 Pro Max",rub:100000,kzt:541000,capacities:["256 ГБ","512 ГБ","1 ТБ"]},
+ {name:"iPhone 18 Pro",rub:90000,kzt:486900,capacities:["256 ГБ","512 ГБ","1 ТБ","2 ТБ"]},
+ {name:"iPhone 18 Pro Max",rub:100000,kzt:541000,capacities:["256 ГБ","512 ГБ","1 ТБ","2 ТБ"]},
  {name:"iPhone Duo",rub:180000,kzt:973800,capacities:["256 ГБ","512 ГБ","1 ТБ"]}
 ];
 
@@ -192,6 +222,15 @@ const $=id=>document.getElementById(id);
 function moneyRub(n){return new Intl.NumberFormat("ru-RU").format(n)+" ₽"}
 function moneyKzt(n){return new Intl.NumberFormat("ru-RU").format(n)+" ₸"}
 
+function priceBox(rub,kzt,title="Стоимость товара"){
+ return `<div class="price-box">
+  <div class="price-box-title">${title}</div>
+  <div class="price-line"><span class="price-label">Российский рубль</span><span class="price-value">${moneyRub(rub)}</span></div>
+  <div class="price-divider"></div>
+  <div class="price-line"><span class="price-label">Казахстанский тенге</span><span class="price-value">${moneyKzt(kzt)}</span></div>
+ </div>`;
+}
+
 function getIphoneModel(name){
  return iphoneModels.find(m=>m.name===name);
 }
@@ -207,8 +246,14 @@ function getPrice(model,capacity){
 
 function renderFilters(){
  $("filters").innerHTML=CATEGORIES.map(c=>
- `<button class="filter ${c===category?'active':''}" onclick="category='${c}';renderFilters();render()">${c}</button>`
+ `<button class="filter ${c===category?'active':''}" onclick="setCategory('${c}')">${c}</button>`
  ).join("");
+}
+
+function setCategory(c){
+ category=c;
+ renderFilters();
+ render();
 }
 
 function render(){
@@ -220,16 +265,16 @@ function render(){
  $("productCount").textContent=items.length+" категорий";
 
  $("products").innerHTML=items.map(p=>{
-  let priceHtml="Цена уточняется";
+  let priceHtml="Цена уточняется менеджером";
   if(p.id==="iphone"){
    const min=iphoneModels.reduce((a,b)=>a.rub<b.rub?a:b);
-   priceHtml="От "+moneyRub(min.rub)+"<small>От "+moneyKzt(min.kzt)+"</small>";
+   priceHtml=priceBox(min.rub,min.kzt,"Цены от");
   }
   return `<article class="card">
    <div class="visual">${p.icon}</div>
    <h3>${p.name}</h3>
    <div class="desc">${p.desc}</div>
-   <div class="price">${priceHtml}</div>
+   ${p.id==="iphone"?priceHtml:`<div class="price">${priceHtml}</div>`}
    <button class="primary" onclick="openProduct('${p.id}')">Выбрать</button>
   </article>`;
  }).join("")||'<p class="hint">Ничего не найдено.</p>';
@@ -253,11 +298,27 @@ function openProduct(id){
  $("modal").classList.add("show");
 }
 
+/* Выбор вариантов через отдельные функции — исправляет проблему с кавычками */
+function chooseVariant(value){
+ chosenVariant=value;
+ chosenCapacity="";
+ refreshOptions();
+}
+function chooseCapacity(value){
+ chosenCapacity=value;
+ refreshOptions();
+}
+function chooseColor(value){
+ chosenColor=value;
+ refreshOptions();
+}
+
 function refreshOptions(){
+ if(!chosen)return;
  const isPhone=chosen.id==="iphone";
 
  $("memoryOptions").innerHTML=chosen.variants.map(v=>
- `<button class="${v===chosenVariant?'selected':''}" onclick="chosenVariant=${JSON.stringify(v)};refreshOptions()">${v}</button>`
+ `<button class="${v===chosenVariant?'selected':''}" onclick="chooseVariant('${v}')">${v}</button>`
  ).join("");
 
  if(isPhone){
@@ -266,18 +327,18 @@ function refreshOptions(){
   if(!model.capacities.includes(chosenCapacity))chosenCapacity=model.capacities[0];
 
   $("capacityOptions").innerHTML=model.capacities.map(v=>
-   `<button class="${v===chosenCapacity?'selected':''}" onclick="chosenCapacity=${JSON.stringify(v)};refreshOptions()">${v}</button>`
+   `<button class="${v===chosenCapacity?'selected':''}" onclick="chooseCapacity('${v}')">${v}</button>`
   ).join("");
 
   const price=getPrice(model,chosenCapacity);
-  $("modalPrice").innerHTML=moneyRub(price.rub)+"<br>"+moneyKzt(price.kzt);
+  $("modalPrice").innerHTML=priceBox(price.rub,price.kzt,"Стоимость выбранной модели");
  }else{
   $("capacityOptions").innerHTML="";
-  $("modalPrice").textContent="Цена уточняется менеджером";
+  $("modalPrice").innerHTML='<div class="price-box"><div class="price-box-title">Стоимость</div><div class="price-value">Уточняется менеджером</div></div>';
  }
 
  $("colorOptions").innerHTML=chosen.colors.map(v=>
- `<button class="${v===chosenColor?'selected':''}" onclick="chosenColor=${JSON.stringify(v)};refreshOptions()">${v}</button>`
+ `<button class="${v===chosenColor?'selected':''}" onclick="chooseColor('${v}')">${v}</button>`
  ).join("");
 }
 
@@ -286,24 +347,25 @@ function closeModal(){
 }
 
 function addConfigured(){
+ if(!chosen)return;
  const isPhone=chosen.id==="iphone";
  let item={
   id:chosen.id,
   name:chosen.name,
   variant:chosenVariant,
-  color:chosenColor
+  color:chosenColor,
+  priceRub:null,
+  priceKzt:null
  };
 
  if(isPhone){
   const model=getIphoneModel(chosenVariant);
   const price=getPrice(model,chosenCapacity);
+  if(!price)return;
   item.name=chosenVariant;
   item.capacity=chosenCapacity;
   item.priceRub=price.rub;
   item.priceKzt=price.kzt;
- }else{
-  item.priceRub=null;
-  item.priceKzt=null;
  }
 
  cart.push(item);
@@ -324,10 +386,10 @@ function renderCart(){
  $("cartItems").innerHTML=cart.map((p,i)=>{
   const detail=[p.variant,p.capacity,p.color].filter(Boolean).join(" · ");
   const price=p.priceRub!==null&&p.priceRub!==undefined
-   ?`${moneyRub(p.priceRub)}<br>${moneyKzt(p.priceKzt)}`
-   :"Цена уточняется";
+   ?priceBox(p.priceRub,p.priceKzt,"Цена товара")
+   :'<div class="price-box"><div class="price-box-title">Стоимость</div><div class="price-value">Уточняется</div></div>';
   return `<div class="cart-row">
-   <div><b>${p.name}</b><small>${detail}</small><small>${price}</small></div>
+   <div><b>${p.name}</b><small>${detail}</small>${price}</div>
    <div class="qty">
     <button onclick="changeQty(${i},-1)">−</button>
     <button onclick="changeQty(${i},1)">+</button>
@@ -341,8 +403,8 @@ function renderCart(){
  const totalKzt=priced.reduce((s,p)=>s+p.priceKzt,0);
 
  $("total").innerHTML=priced.length
-  ?`${moneyRub(totalRub)}<br>${moneyKzt(totalKzt)}${unknown?'<small>Часть товаров — по запросу</small>':""}`
-  :"Уточняется";
+  ?priceBox(totalRub,totalKzt,"Общая стоимость")+(unknown?'<small>Часть товаров — по запросу</small>':"")
+  :"Уточняется менеджером";
 }
 
 function changeQty(i,d){
@@ -405,11 +467,11 @@ async function submitOrder(){
    body:JSON.stringify(payload)
   });
 
-  const text=await r.text();
+  const responseText=await r.text();
   let data={};
-  try{data=JSON.parse(text)}catch{}
+  try{data=JSON.parse(responseText)}catch{}
 
-  if(!r.ok)throw new Error(data.error||text||"Не удалось отправить заявку");
+  if(!r.ok)throw new Error(data.error||responseText||"Не удалось отправить заявку");
 
   status.classList.add("success");
   status.textContent="Заявка отправлена! Мы свяжемся с тобой.";
