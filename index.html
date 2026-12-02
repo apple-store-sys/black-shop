@@ -119,7 +119,8 @@ async function submitOrder(){
  const name=$("customerName").value.trim(),phone=$("customerPhone").value.trim(),city=$("customerCity").value.trim();
  if(!name||!phone||!city){status.classList.add("error");status.textContent="Заполни имя, телефон и город.";return}
  if(API_URL.includes("PASTE_CLOUDFLARE")){status.classList.add("error");status.textContent="Магазин ещё не подключён к серверу заказов. Настрой Worker и вставь его URL в index.html.";return}
- const payload={name,phone,city,note:$("customerNote").value.trim(),items:cart,initData:telegramInitData()};
+ alert("ДОШЛИ ДО ОТПРАВКИ");
+const payload={name,phone,city,note:$("customerNote").value.trim(),items:cart,initData:telegramInitData()};
  const btn=document.querySelector("#cart .primary");btn.disabled=true;btn.textContent="Отправляем...";
  try{
   const r=await fetch(API_URL.replace(/\/$/,"")+"/api/order",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)});
