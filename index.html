@@ -66,6 +66,7 @@ footer{color:#747c8e;font-size:12px;text-align:center;padding:30px 0 10px}
  <strong>Цвет</strong><div class="option" id="colorOptions"></div>
  <button class="primary" style="width:100%" onclick="addConfigured()">Добавить в корзину</button>
 </div></div>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
 <script>
 const API_URL = "https://apple-store-orders.figicec680.workers.dev";
 const CATEGORIES=["Все","iPhone","MacBook","AirPods","Apple Watch","iPad","Аксессуары"];
@@ -127,5 +128,5 @@ async function submitOrder(){
 renderFilters();render();renderCart();
 if(window.Telegram?.WebApp){Telegram.WebApp.ready();Telegram.WebApp.expand()}
 </script>
-<script src="https://telegram.org/js/telegram-web-app.js"></script>
+
 </body></html>
