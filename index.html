@@ -108,7 +108,11 @@ function renderCart(){
  $("total").textContent=cart.length?"Цена по запросу":"—";
 }
 function changeQty(i,d){if(d<0)cart.splice(i,1);else cart.push({...cart[i]});renderCart()}
-function telegramInitData(){return window.Telegram?.WebApp?.initData||""}
+function telegramInitData(){
+  const data = window.Telegram?.WebApp?.initData || "";
+  alert("Telegram initData: " + (data ? "ЕСТЬ" : "ПУСТО"));
+  return data;
+}
 async function submitOrder(){
  const status=$("status");status.className="status";status.textContent="";
  if(!cart.length){status.classList.add("error");status.textContent="Сначала добавь товар в корзину.";return}
