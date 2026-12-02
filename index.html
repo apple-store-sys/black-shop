@@ -124,7 +124,10 @@ const payload={name,phone,city,note:$("customerNote").value.trim(),items:cart,in
  const btn=document.querySelector("#cart .primary");btn.disabled=true;btn.textContent="Отправляем...";
  try{
   const r=await fetch(API_URL.replace(/\/$/,"")+"/api/order",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)});
-  const data=await r.json();if(!r.ok)throw new Error(data.error||"Не удалось отправить заявку");
+  const text = await r.text();
+let data = {};
+try { data = JSON.parse(text); } catch {}
+if (!r.ok) throw new Error(data.error || text || "Не удалось отправить заявку");
   status.classList.add("success");status.textContent="Заявка отправлена! Мы свяжемся с тобой.";
   cart=[];renderCart();$("customerNote").value="";
  }catch(e){status.classList.add("error");status.textContent="Ошибка: "+e.message}
