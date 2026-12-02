@@ -5,85 +5,107 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#08090d">
-<title>Apple Store Kazakhstan</title>
+<title>BLACK SHOP</title>
 <style>
-:root{--bg:#08090d;--panel:#12141b;--panel2:#191c25;--line:#292d39;--muted:#9ca3b4;--text:#f5f6fa;--accent:#d9e1ff;--blue:#8ea9ff}
+:root{
+ --bg:#08090d;--panel:#12141b;--panel2:#191c25;--line:#292d39;
+ --muted:#9ca3b4;--text:#f5f6fa;--accent:#d9e1ff;--blue:#8ea9ff
+}
 *{box-sizing:border-box}
-body{margin:0;background:radial-gradient(ellipse at 50% -20%,#222a43 0,transparent 45%),var(--bg);color:var(--text);font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+body{
+ margin:0;background:radial-gradient(ellipse at 50% -20%,#222a43 0,transparent 45%),var(--bg);
+ color:var(--text);font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif
+}
 button,input,select,textarea{font:inherit}
 button{cursor:pointer}
 .wrap{max-width:1120px;margin:auto;padding:0 18px 60px}
-header{padding:22px 0 18px;display:flex;align-items:center;justify-content:space-between;gap:15px;border-bottom:1px solid #ffffff12}
+header{
+ padding:22px 0 18px;display:flex;align-items:center;justify-content:space-between;
+ gap:15px;border-bottom:1px solid #ffffff12
+}
 .brand{display:flex;align-items:center;gap:11px}
-.logo{width:42px;height:42px;border-radius:14px;background:linear-gradient(145deg,#f4f6ff,#8999c6);color:#111;display:grid;place-items:center;font-size:23px;font-weight:800}
-.brand strong{display:block;letter-spacing:1.5px;font-size:14px}
+.logo{
+ width:42px;height:42px;border-radius:14px;background:linear-gradient(145deg,#f4f6ff,#8999c6);
+ color:#111;display:grid;place-items:center;font-size:23px;font-weight:800
+}
+.brand strong{display:block;letter-spacing:2px;font-size:15px}
 .brand small{color:var(--muted)}
 .cart-top{border:1px solid var(--line);background:var(--panel);color:white;border-radius:13px;padding:10px 14px}
 .count{background:#e8edff;color:#10131c;border-radius:20px;padding:2px 7px;font-size:12px;margin-left:5px}
-.hero{padding:38px 0 25px}
+.hero{padding:35px 0 20px}
 .eyebrow{color:#aab9ee;text-transform:uppercase;letter-spacing:2px;font-size:11px}
-.hero h1{font-size:clamp(30px,6vw,54px);line-height:1.04;letter-spacing:-1.7px;margin:10px 0}
+.hero h1{font-size:clamp(30px,6vw,52px);line-height:1.04;letter-spacing:-1.7px;margin:10px 0}
 .hero p{color:var(--muted);max-width:570px;margin:0}
-.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0}
-.search{flex:1;min-width:190px;background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:13px 15px;color:white;outline:none}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}
+.search{
+ flex:1;min-width:190px;background:var(--panel);border:1px solid var(--line);
+ border-radius:13px;padding:13px 15px;color:white;outline:none
+}
 .search:focus{border-color:#778fdf}
-.filters{display:flex;gap:8px;overflow:auto;padding-bottom:5px}
-.filter{white-space:nowrap;border:1px solid var(--line);background:var(--panel);color:#c4c9d5;padding:9px 13px;border-radius:30px}
+.filters{display:flex;gap:8px;overflow:auto;padding-bottom:6px;scrollbar-width:thin}
+.filter{
+ white-space:nowrap;border:1px solid var(--line);background:var(--panel);
+ color:#c4c9d5;padding:9px 13px;border-radius:30px
+}
 .filter.active{background:#e9edff;color:#111522;border-color:#e9edff}
+.section-title{display:flex;justify-content:space-between;align-items:end;margin-top:25px;gap:10px}
+.section-title h2{margin:0;font-size:22px}
+.section-title span{color:var(--muted);font-size:12px}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:17px}
-.card{background:linear-gradient(160deg,#171a23,#101219);border:1px solid var(--line);border-radius:19px;padding:13px;min-width:0}
-.visual{height:155px;border-radius:14px;background:radial-gradient(circle at 50% 35%,#313a55,#171b27 65%);display:grid;place-items:center;font-size:65px;position:relative;overflow:hidden}
-.visual:after{content:"";position:absolute;width:125px;height:125px;border:1px solid #ffffff18;border-radius:50%}
+.card{
+ background:linear-gradient(160deg,#171a23,#101219);border:1px solid var(--line);
+ border-radius:19px;padding:13px;min-width:0;overflow:hidden
+}
+.visual{
+ height:190px;border-radius:14px;background:radial-gradient(circle at 50% 35%,#313a55,#171b27 65%);
+ display:grid;place-items:center;position:relative;overflow:hidden
+}
+.visual img{width:100%;height:100%;object-fit:contain;padding:8px;position:relative;z-index:1}
+.visual .fallback{font-size:66px;opacity:.9}
 .card h3{font-size:16px;margin:13px 0 5px}
-.desc{color:var(--muted);font-size:12px;min-height:34px}
-
-/* Красивые плашки цен */
+.desc{color:var(--muted);font-size:12px;min-height:32px}
 .price-box{
  background:linear-gradient(135deg,#202a40,#151b29);
- border:1px solid #394968;
- border-radius:14px;
- padding:12px 13px;
- margin:12px 0;
+ border:1px solid #394968;border-radius:14px;padding:11px 12px;
+ margin:12px 0;min-width:0;width:100%;max-width:100%;overflow:hidden
 }
 .price-box-title{
- color:#aab9ee;
- font-size:10px;
- text-transform:uppercase;
- letter-spacing:1.1px;
- margin-bottom:7px;
+ color:#aab9ee;font-size:10px;text-transform:uppercase;
+ letter-spacing:1.1px;margin-bottom:7px
 }
 .price-line{
- display:flex;
- justify-content:space-between;
- align-items:center;
- gap:8px;
- padding:4px 0;
+ display:flex;justify-content:space-between;align-items:center;
+ gap:6px;flex-wrap:wrap;padding:4px 0;min-width:0
 }
-.price-label{color:#aab2c5;font-size:11px}
-.price-value{color:#fff;font-size:16px;font-weight:750;white-space:nowrap}
+.price-label{color:#aab2c5;font-size:11px;flex:1 1 90px;min-width:0}
+.price-value{
+ color:#fff;font-size:15px;font-weight:750;white-space:normal;
+ overflow-wrap:anywhere;word-break:break-word;min-width:0;
+ font-variant-numeric:tabular-nums;text-align:right
+}
 .price-divider{height:1px;background:#ffffff18;margin:5px 0}
 .price-note{color:#929db5;font-size:10px;margin-top:5px}
-.card .price-box{min-height:83px}
-.modal-price{margin:15px 0}
+.card .price-box{min-height:82px}
 .primary,.secondary{border:0;border-radius:12px;padding:12px 14px;font-weight:650}
 .primary{background:#e9edff;color:#101522}
 .primary:disabled{opacity:.6;cursor:wait}
 .secondary{background:#252a38;color:#edf0ff;border:1px solid #343a4b}
 .card .primary{width:100%}
-.section-title{display:flex;justify-content:space-between;align-items:end;margin-top:28px}
-.section-title h2{margin:0;font-size:22px}
-.section-title span{color:var(--muted);font-size:12px}
 .cart-panel{margin-top:28px;background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:18px}
 .cart-panel h2{margin:0 0 12px}
 .empty{color:var(--muted);padding:10px 0}
-.cart-row{display:flex;justify-content:space-between;gap:10px;padding:11px 0;border-bottom:1px solid var(--line)}
-.cart-row small{display:block;color:var(--muted);line-height:1.6}
-.cart-row .price-box{min-width:190px;max-width:240px;margin:9px 0 0}
-.qty{display:flex;align-items:center;gap:8px}
+.cart-row{
+ display:flex;justify-content:space-between;align-items:flex-start;
+ gap:10px;padding:11px 0;border-bottom:1px solid var(--line);min-width:0
+}
+.cart-row>div:first-child{min-width:0;flex:1}
+.cart-row small{display:block;color:var(--muted);line-height:1.6;overflow-wrap:anywhere}
+.cart-row .price-box{max-width:300px;margin:9px 0 0}
+.qty{display:flex;align-items:center;gap:8px;flex-shrink:0}
 .qty button{background:#252a38;border:0;color:white;border-radius:8px;width:27px;height:27px}
-.total{display:flex;justify-content:space-between;gap:12px;font-size:17px;font-weight:750;margin:16px 0}
-.total-prices{text-align:right}
-.total-prices .price-box{min-width:210px;text-align:left}
+.total{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;font-size:17px;font-weight:750;margin:16px 0}
+.total-prices{text-align:right;min-width:0;max-width:65%}
+.total-prices .price-box{min-width:0;text-align:left}
 .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:15px}
 .field{width:100%;background:#0c0e14;border:1px solid var(--line);border-radius:11px;padding:12px;color:white;outline:none}
 .field.full{grid-column:1/-1}
@@ -95,47 +117,71 @@ textarea.field{min-height:75px;resize:vertical}
 footer{color:#747c8e;font-size:12px;text-align:center;padding:30px 0 10px}
 .modal{position:fixed;inset:0;background:#000b;display:none;align-items:center;justify-content:center;padding:18px;z-index:10}
 .modal.show{display:flex}
-.modal-box{background:#151923;border:1px solid var(--line);border-radius:20px;padding:20px;max-width:440px;width:100%;max-height:90vh;overflow:auto}
+.modal-box{
+ background:#151923;border:1px solid var(--line);border-radius:20px;
+ padding:20px;max-width:460px;width:100%;max-height:90vh;overflow:auto
+}
 .modal-head{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.modal-head h2{font-size:20px}
 .close{background:#292e3b;color:white;border:0;border-radius:9px;padding:7px 11px}
+.modal-photo{
+ height:190px;background:radial-gradient(circle at 50% 35%,#313a55,#171b27 65%);
+ border-radius:15px;display:grid;place-items:center;overflow:hidden;margin:12px 0
+}
+.modal-photo img{height:100%;width:100%;object-fit:contain;padding:8px}
+.modal-photo .fallback{font-size:70px}
 .option{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 15px}
-.option button{border:1px solid var(--line);background:#202431;color:white;padding:8px 11px;border-radius:10px}
+.option button{
+ border:1px solid var(--line);background:#202431;color:white;
+ padding:8px 11px;border-radius:10px
+}
 .option button.selected{border-color:#a9baff;background:#303b5b}
+.color-option{display:flex;align-items:center;gap:7px}
+.color-dot{width:13px;height:13px;border-radius:50%;border:1px solid #ffffff55;display:inline-block;flex-shrink:0}
 @media(max-width:560px){
  .wrap{padding-left:14px;padding-right:14px}
- .hero{padding-top:29px}
+ .hero{padding-top:27px}
  .form-grid{grid-template-columns:1fr}
  .field.full{grid-column:auto}
- .visual{height:135px}
+ .visual{height:145px}
  .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
  .card{padding:10px}
- .visual{font-size:52px}
  .card h3{font-size:14px}
  .desc{font-size:11px}
- .price-value{font-size:14px}
- .price-label{font-size:10px}
+ .price-box{padding:9px}
+ .price-value{font-size:13px}
+ .price-label{font-size:10px;flex-basis:75px}
  .cart-row{flex-wrap:wrap}
- .cart-row .price-box{min-width:170px}
- .total-prices .price-box{min-width:170px}
+ .cart-row .price-box{max-width:100%}
+ .total-prices{max-width:70%}
+ .total-prices .price-box{min-width:0}
+ .modal-box{padding:16px}
 }
 </style>
 </head>
 <body>
 <div class="wrap">
 <header>
- <div class="brand"><div class="logo"></div><div><strong>APPLE STORE</strong><small>Казахстан · техника Apple</small></div></div>
- <button class="cart-top" onclick="document.querySelector('#cart').scrollIntoView({behavior:'smooth'})">Корзина <span class="count" id="topCount">0</span></button>
+ <div class="brand">
+  <div class="logo"></div>
+  <div><strong>BLACK SHOP</strong><small>Техника Apple</small></div>
+ </div>
+ <button class="cart-top" onclick="document.querySelector('#cart').scrollIntoView({behavior:'smooth'})">
+  Корзина <span class="count" id="topCount">0</span>
+ </button>
 </header>
 
 <section class="hero">
  <div class="eyebrow">Технологии. Стиль. Удобство.</div>
  <h1>Выбирай своё<br>устройство Apple.</h1>
- <p>Каталог техники Apple. Добавь товары в корзину и отправь заявку — мы свяжемся с тобой, уточним наличие и поможем с заказом.</p>
+ <p>Выбери модель, память и цвет. Добавь товар в корзину и отправь заявку — мы свяжемся с тобой и уточним наличие.</p>
 </section>
 
-<div class="toolbar"><input class="search" id="search" placeholder="Поиск по каталогу..." oninput="render()"></div>
+<div class="toolbar">
+ <input class="search" id="search" placeholder="Поиск по каталогу..." oninput="render()">
+</div>
 <div class="filters" id="filters"></div>
-<div class="section-title"><h2>Каталог</h2><span id="productCount"></span></div>
+<div class="section-title"><h2 id="catalogHeading">iPhone</h2><span id="productCount"></span></div>
 <div class="grid" id="products"></div>
 
 <section class="cart-panel" id="cart">
@@ -156,13 +202,17 @@ footer{color:#747c8e;font-size:12px;text-align:center;padding:30px 0 10px}
  <button class="primary" id="submitBtn" style="width:100%;margin-top:12px" onclick="submitOrder()">Отправить заявку</button>
  <div id="status" class="status" role="status"></div>
 </section>
-<footer>Apple Store Kazakhstan · Заявка не является оплатой или подтверждением наличия.</footer>
+<footer>BLACK SHOP · Заявка не является оплатой или подтверждением наличия.</footer>
 </div>
 
 <div class="modal" id="modal" onclick="if(event.target===this)closeModal()">
  <div class="modal-box">
-  <div class="modal-head"><h2 id="modalTitle">Выбор товара</h2><button class="close" onclick="closeModal()">Закрыть</button></div>
+  <div class="modal-head">
+   <h2 id="modalTitle">Выбор товара</h2>
+   <button class="close" onclick="closeModal()">Закрыть</button>
+  </div>
   <p class="hint" id="modalDesc"></p>
+  <div class="modal-photo" id="modalPhoto"></div>
   <strong id="variantLabel">Модель</strong>
   <div class="option" id="memoryOptions"></div>
   <strong id="capacityLabel">Память</strong>
@@ -182,28 +232,116 @@ const MEMORY_STEP_RUB = 5000;
 
 const CATEGORIES=["Все","iPhone","MacBook","AirPods","Apple Watch","iPad","Аксессуары"];
 
+/*
+  Фотографии моделей.
+  Если внешний сайт временно недоступен, карточка покажет значок телефона.
+*/
 const iphoneModels = [
- {name:"iPhone 15",rub:30000,kzt:162300,capacities:["128 ГБ","256 ГБ","512 ГБ"]},
- {name:"iPhone 16e",rub:25000,kzt:135250,capacities:["128 ГБ","256 ГБ","512 ГБ"]},
- {name:"iPhone 16",rub:40000,kzt:216400,capacities:["128 ГБ","256 ГБ","512 ГБ"]},
- {name:"iPhone 17e",rub:40000,kzt:216400,capacities:["256 ГБ","512 ГБ"]},
- {name:"iPhone 17",rub:50000,kzt:270500,capacities:["256 ГБ","512 ГБ"]},
- {name:"Air Air",rub:50000,kzt:270500,capacities:["256 ГБ","512 ГБ","1 ТБ"]},
- {name:"iPhone 14 Pro",rub:40000,kzt:216400,capacities:["128 ГБ","256 ГБ","512 ГБ","1 ТБ"]},
- {name:"iPhone 14 Pro Max",rub:50000,kzt:270500,capacities:["128 ГБ","256 ГБ","512 ГБ","1 ТБ"]},
- {name:"iPhone 15 Pro",rub:50000,kzt:270500,capacities:["128 ГБ","256 ГБ","512 ГБ","1 ТБ"]},
- {name:"iPhone 15 Pro Max",rub:60000,kzt:324600,capacities:["256 ГБ","512 ГБ","1 ТБ"]},
- {name:"iPhone 16 Pro",rub:60000,kzt:324600,capacities:["128 ГБ","256 ГБ","512 ГБ","1 ТБ"]},
- {name:"iPhone 16 Pro Max",rub:70000,kzt:378700,capacities:["256 ГБ","512 ГБ","1 ТБ"]},
- {name:"iPhone 17 Pro",rub:70000,kzt:378700,capacities:["256 ГБ","512 ГБ","1 ТБ"]},
- {name:"iPhone 17 Pro Max",rub:80000,kzt:432800,capacities:["256 ГБ","512 ГБ","1 ТБ"]},
- {name:"iPhone 18 Pro",rub:90000,kzt:486900,capacities:["256 ГБ","512 ГБ","1 ТБ","2 ТБ"]},
- {name:"iPhone 18 Pro Max",rub:100000,kzt:541000,capacities:["256 ГБ","512 ГБ","1 ТБ","2 ТБ"]},
- {name:"iPhone Duo",rub:180000,kzt:973800,capacities:["256 ГБ","512 ГБ","1 ТБ"]}
+ {
+  name:"iPhone 15",rub:30000,kzt:162300,
+  capacities:["128 ГБ","256 ГБ","512 ГБ"],
+  colors:["Чёрный","Синий","Зелёный","Жёлтый","Розовый"],
+  image:"https://store.gorecell.ca/cdn/shop/files/c23660622e1a40c5bf58730e43b99d54_1.jpg?v=1734112852&width=1946"
+ },
+ {
+  name:"iPhone 16e",rub:25000,kzt:135250,
+  capacities:["128 ГБ","256 ГБ","512 ГБ"],
+  colors:["Чёрный","Белый"],
+  image:"https://media.cdn.kaufland.de/product-images/original/2b2108152ae94ba518faad7f6e3ccbc5.jpg"
+ },
+ {
+  name:"iPhone 16",rub:40000,kzt:216400,
+  capacities:["128 ГБ","256 ГБ","512 ГБ"],
+  colors:["Чёрный","Белый","Розовый","Бирюзовый","Ультрамарин"],
+  image:"https://www.planeo.cz/-f52825---iVYgMLsS/iphone-16?field=data"
+ },
+ {
+  name:"iPhone 17e",rub:40000,kzt:216400,
+  capacities:["256 ГБ","512 ГБ"],
+  colors:["Чёрный","Белый","Нежно-розовый"],
+  image:"https://assets.tre.se/images/se-webshop-device/apple/iphone-17e/apple-iphone-17e-frontback-semtag-rosa.png"
+ },
+ {
+  name:"iPhone 17",rub:50000,kzt:270500,
+  capacities:["256 ГБ","512 ГБ"],
+  colors:["Чёрный","Белый","Лавандовый","Туманный синий","Шалфейный"],
+  image:"https://mrenergy.ae/wp-content/uploads/2025/10/iphone-16-mist-blue.png"
+ },
+ {
+  name:"iPhone Air",rub:50000,kzt:270500,
+  capacities:["256 ГБ","512 ГБ","1 ТБ"],
+  colors:["Небесно-голубой","Светлое золото","Облачный белый","Космический чёрный"],
+  image:"https://cdn.beebom.com/mobile/apple-iphone-17-air-front-and-back2.png.png"
+ },
+ {
+  name:"iPhone 14 Pro",rub:40000,kzt:216400,
+  capacities:["128 ГБ","256 ГБ","512 ГБ","1 ТБ"],
+  colors:["Тёмно-фиолетовый","Золотой","Серебристый","Чёрный космос"],
+  image:"https://istore.co.na/cdn/shop/products/iPhone14Pro_SpaceBlack_e1992f7b-0359-4fdb-bb0a-a85dfeff8763_2048x.png?v=1664344280"
+ },
+ {
+  name:"iPhone 14 Pro Max",rub:50000,kzt:270500,
+  capacities:["128 ГБ","256 ГБ","512 ГБ","1 ТБ"],
+  colors:["Тёмно-фиолетовый","Золотой","Серебристый","Чёрный космос"],
+  image:"https://istore.co.na/cdn/shop/products/iPhone14Pro_SpaceBlack_e1992f7b-0359-4fdb-bb0a-a85dfeff8763_2048x.png?v=1664344280"
+ },
+ {
+  name:"iPhone 15 Pro",rub:50000,kzt:270500,
+  capacities:["128 ГБ","256 ГБ","512 ГБ","1 ТБ"],
+  colors:["Чёрный титан","Белый титан","Синий титан","Натуральный титан"],
+  image:"https://i5.walmartimages.com/asr/d6348e37-1d85-4bc4-bb28-fd073b237c65.a88d6a966b7b3cd3d029ab25538945f3.jpeg"
+ },
+ {
+  name:"iPhone 15 Pro Max",rub:60000,kzt:324600,
+  capacities:["256 ГБ","512 ГБ","1 ТБ"],
+  colors:["Чёрный титан","Белый титан","Синий титан","Натуральный титан"],
+  image:"https://www.pbtech.co.nz/imgprod/M/P/MPHAPP215300__1.jpg?h=3771883705"
+ },
+ {
+  name:"iPhone 16 Pro",rub:60000,kzt:324600,
+  capacities:["128 ГБ","256 ГБ","512 ГБ","1 ТБ"],
+  colors:["Чёрный титан","Белый титан","Натуральный титан","Пустынный титан"],
+  image:"https://cdn.mediamart.vn/images/product/apple-iphone-16-pro-512gb-titanium-vang-sa-mac_e9adf981.jpg"
+ },
+ {
+  name:"iPhone 16 Pro Max",rub:70000,kzt:378700,
+  capacities:["256 ГБ","512 ГБ","1 ТБ"],
+  colors:["Чёрный титан","Белый титан","Натуральный титан","Пустынный титан"],
+  image:"https://www.teknikproffset.no/img/bilder/artiklar/zoom/C81510_1.jpg?m=1727144034"
+ },
+ {
+  name:"iPhone 17 Pro",rub:70000,kzt:378700,
+  capacities:["256 ГБ","512 ГБ","1 ТБ"],
+  colors:["Космический оранжевый","Глубокий синий","Серебристый"],
+  image:"https://www.pbtech.co.nz/imgprod/M/P/MPHAPP817212.jpg?h=3366490703"
+ },
+ {
+  name:"iPhone 17 Pro Max",rub:80000,kzt:432800,
+  capacities:["256 ГБ","512 ГБ","1 ТБ"],
+  colors:["Космический оранжевый","Глубокий синий","Серебристый"],
+  image:"https://re.now/cdn/shop/files/OPM-3146_Apple_iPhone17ProMax_orange_image1.png?v=1764835853&width=1000"
+ },
+ {
+  name:"iPhone 18 Pro",rub:90000,kzt:486900,
+  capacities:["256 ГБ","512 ГБ","1 ТБ","2 ТБ"],
+  colors:["Чёрный","Серебристый","Арктический лёд","Бордовый"],
+  image:"https://bbpcdn.pstatic.gr/bpimg43/2mtRj5/1X3wki_SX652Y652/1788775906/apple-iphone-18-pro-max-256gb.jpg"
+ },
+ {
+  name:"iPhone 18 Pro Max",rub:100000,kzt:541000,
+  capacities:["256 ГБ","512 ГБ","1 ТБ","2 ТБ"],
+  colors:["Чёрный","Серебристый","Арктический лёд","Бордовый"],
+  image:"https://bbpcdn.pstatic.gr/bpimg43/2mtRj5/1X3wki_SX652Y652/1788775906/apple-iphone-18-pro-max-256gb.jpg"
+ },
+ {
+  name:"iPhone Duo",rub:180000,kzt:973800,
+  capacities:["256 ГБ","512 ГБ","1 ТБ"],
+  colors:["Белая звезда","Ночное небо"],
+  image:"https://static.fnac-static.com/multimedia/Images/FR/MDM/9f/73/c7/29848479/3756-1/tsp20260911033016/Apple-iPhone-Duo-5G-Double-eSIM-512Go-Blanc-stellaire.jpg"
+ }
 ];
 
 const catalog=[
- {id:"iphone",name:"iPhone",cat:"iPhone",icon:"📱",desc:"Выбери модель, объём памяти и цвет.",variants:iphoneModels.map(x=>x.name),colors:["Чёрный","Белый","Серебристый","Синий","Титановый","Другой"]},
  {id:"macbook",name:"MacBook",cat:"MacBook",icon:"💻",desc:"Ноутбуки Apple для работы, учёбы и творчества.",variants:["MacBook Air","MacBook Pro","Уточнить модель"],colors:["Серебристый","Чёрный","Другой"]},
  {id:"airpods",name:"AirPods",cat:"AirPods",icon:"🎧",desc:"Наушники Apple. Уточним поколение и комплектацию.",variants:["AirPods 4","AirPods 4 с ANC","AirPods Pro","Уточнить модель"],colors:["Белый","Другой"]},
  {id:"watch",name:"Apple Watch",cat:"Apple Watch",icon:"⌚",desc:"Умные часы Apple. Выбери серию и размер.",variants:["Apple Watch SE","Apple Watch Series","Apple Watch Ultra","Уточнить модель"],colors:["Чёрный","Серебристый","Другой"]},
@@ -211,7 +349,7 @@ const catalog=[
  {id:"accessories",name:"Аксессуары",cat:"Аксессуары",icon:"🔌",desc:"Зарядные устройства, кабели, чехлы и другие аксессуары.",variants:["Зарядное устройство","Кабель","Чехол","Другое"],colors:["Белый","Чёрный","Другой"]}
 ];
 
-let category="Все";
+let category="iPhone";
 let cart=[];
 let chosen=null;
 let chosenVariant="";
@@ -219,15 +357,16 @@ let chosenColor="";
 let chosenCapacity="";
 
 const $=id=>document.getElementById(id);
+
 function moneyRub(n){return new Intl.NumberFormat("ru-RU").format(n)+" ₽"}
 function moneyKzt(n){return new Intl.NumberFormat("ru-RU").format(n)+" ₸"}
 
 function priceBox(rub,kzt,title="Стоимость товара"){
  return `<div class="price-box">
   <div class="price-box-title">${title}</div>
-  <div class="price-line"><span class="price-label">Российский рубль</span><span class="price-value">${moneyRub(rub)}</span></div>
+  <div class="price-line"><span class="price-label">Рубли</span><span class="price-value">${moneyRub(rub)}</span></div>
   <div class="price-divider"></div>
-  <div class="price-line"><span class="price-label">Казахстанский тенге</span><span class="price-value">${moneyKzt(kzt)}</span></div>
+  <div class="price-line"><span class="price-label">Тенге</span><span class="price-value">${moneyKzt(kzt)}</span></div>
  </div>`;
 }
 
@@ -244,9 +383,14 @@ function getPrice(model,capacity){
  return {rub,kzt:Math.round(kzt)};
 }
 
+function imageMarkup(url,alt,icon="📱"){
+ if(!url)return `<div class="fallback">${icon}</div>`;
+ return `<img src="${url}" alt="${alt}" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"><div class="fallback" style="display:none">${icon}</div>`;
+}
+
 function renderFilters(){
  $("filters").innerHTML=CATEGORIES.map(c=>
- `<button class="filter ${c===category?'active':''}" onclick="setCategory('${c}')">${c}</button>`
+  `<button class="filter ${c===category?'active':''}" onclick="setCategory('${c}')">${c}</button>`
  ).join("");
 }
 
@@ -257,51 +401,96 @@ function setCategory(c){
 }
 
 function render(){
- const q=$("search").value.toLowerCase();
- const items=catalog.filter(p=>
- (category==="Все"||p.cat===category)&&
- (p.name+" "+p.desc+" "+p.variants.join(" ")).toLowerCase().includes(q)
- );
- $("productCount").textContent=items.length+" категорий";
+ const q=$("search").value.trim().toLowerCase();
+ const showPhones=category==="iPhone"||category==="Все";
+ const showOther=category!=="iPhone";
+ let html=[];
+ let count=0;
 
- $("products").innerHTML=items.map(p=>{
-  let priceHtml="Цена уточняется менеджером";
-  if(p.id==="iphone"){
-   const min=iphoneModels.reduce((a,b)=>a.rub<b.rub?a:b);
-   priceHtml=priceBox(min.rub,min.kzt,"Цены от");
-  }
-  return `<article class="card">
-   <div class="visual">${p.icon}</div>
-   <h3>${p.name}</h3>
-   <div class="desc">${p.desc}</div>
-   ${p.id==="iphone"?priceHtml:`<div class="price">${priceHtml}</div>`}
-   <button class="primary" onclick="openProduct('${p.id}')">Выбрать</button>
-  </article>`;
- }).join("")||'<p class="hint">Ничего не найдено.</p>';
+ if(showPhones){
+  const phones=iphoneModels.filter(m=>
+   (m.name+" "+m.capacities.join(" ")+" "+m.colors.join(" ")).toLowerCase().includes(q)
+  );
+  count+=phones.length;
+  phones.forEach(m=>{
+   const price=priceBox(m.rub,m.kzt,"Цена от");
+   html.push(`<article class="card">
+    <div class="visual">${imageMarkup(m.image,m.name)}</div>
+    <h3>${m.name}</h3>
+    <div class="desc">${m.capacities.join(" · ")}</div>
+    ${price}
+    <button class="primary" onclick="openPhone('${m.name}')">Выбрать</button>
+   </article>`);
+  });
+ }
+
+ if(showOther){
+  const items=catalog.filter(p=>
+   (category==="Все"||p.cat===category)&&
+   (p.name+" "+p.desc+" "+p.variants.join(" ")).toLowerCase().includes(q)
+  );
+  count+=items.length;
+  items.forEach(p=>{
+   html.push(`<article class="card">
+    <div class="visual"><div class="fallback">${p.icon}</div></div>
+    <h3>${p.name}</h3>
+    <div class="desc">${p.desc}</div>
+    <div class="price-box">
+     <div class="price-box-title">Стоимость</div>
+     <div class="price-value">Уточняется менеджером</div>
+    </div>
+    <button class="primary" onclick="openProduct('${p.id}')">Выбрать</button>
+   </article>`);
+  });
+ }
+
+ $("catalogHeading").textContent=category==="Все"?"Каталог":category;
+ $("productCount").textContent=count+" товаров";
+ $("products").innerHTML=html.join("")||'<p class="hint">Ничего не найдено.</p>';
+}
+
+function openPhone(name){
+ const model=getIphoneModel(name);
+ if(!model)return;
+ chosen={
+  id:"iphone",name:model.name,desc:"Выбери объём памяти и цвет.",
+  variants:[model.name],colors:model.colors,image:model.image
+ };
+ chosenVariant=model.name;
+ chosenColor=model.colors[0];
+ chosenCapacity=model.capacities[0];
+
+ $("modalTitle").textContent=model.name;
+ $("modalDesc").textContent="Выбери нужный объём памяти и цвет.";
+ $("variantLabel").style.display="none";
+ $("memoryOptions").style.display="none";
+ $("capacityLabel").style.display="block";
+ $("capacityOptions").style.display="flex";
+ $("modalPhoto").innerHTML=imageMarkup(model.image,model.name);
+ refreshOptions();
+ $("modal").classList.add("show");
 }
 
 function openProduct(id){
  chosen=catalog.find(p=>p.id===id);
+ if(!chosen)return;
  chosenVariant=chosen.variants[0];
  chosenColor=chosen.colors[0];
  chosenCapacity="";
 
  $("modalTitle").textContent=chosen.name;
  $("modalDesc").textContent=chosen.desc;
-
- const isPhone=chosen.id==="iphone";
- $("variantLabel").textContent=isPhone?"Модель":"Вариант";
- $("capacityLabel").style.display=isPhone?"block":"none";
- $("capacityOptions").style.display=isPhone?"flex":"none";
-
+ $("variantLabel").style.display="block";
+ $("memoryOptions").style.display="flex";
+ $("capacityLabel").style.display="none";
+ $("capacityOptions").style.display="none";
+ $("modalPhoto").innerHTML=`<div class="fallback">${chosen.icon}</div>`;
  refreshOptions();
  $("modal").classList.add("show");
 }
 
-/* Выбор вариантов через отдельные функции — исправляет проблему с кавычками */
 function chooseVariant(value){
  chosenVariant=value;
- chosenCapacity="";
  refreshOptions();
 }
 function chooseCapacity(value){
@@ -313,13 +502,26 @@ function chooseColor(value){
  refreshOptions();
 }
 
+function colorHex(color){
+ const map={
+  "Чёрный":"#222","Чёрный космос":"#292929","Чёрный титан":"#292929",
+  "Белый":"#f0f0ed","Белая звезда":"#f4f0e7","Белый титан":"#e7e7e4",
+  "Серебристый":"#c8c9cc","Золотой":"#c9ad78","Розовый":"#e8b6c2",
+  "Нежно-розовый":"#f3cbd4","Синий":"#6685b9","Зелёный":"#8baf9a",
+  "Жёлтый":"#e5d18a","Тёмно-фиолетовый":"#55436d","Натуральный титан":"#aaa69c",
+  "Синий титан":"#53677f","Пустынный титан":"#c9b59b","Ультрамарин":"#4858a7",
+  "Бирюзовый":"#74b8b0","Лавандовый":"#b6a6d6","Туманный синий":"#9db8d7",
+  "Шалфейный":"#a5ad9a","Небесно-голубой":"#9bbbd4","Светлое золото":"#e5d6b7",
+  "Облачный белый":"#eeeeeb","Космический чёрный":"#292b30",
+  "Космический оранжевый":"#d87937","Глубокий синий":"#344a70",
+  "Арктический лёд":"#b9d3dc","Бордовый":"#642c39","Ночное небо":"#343b50"
+ };
+ return map[color]||"#888";
+}
+
 function refreshOptions(){
  if(!chosen)return;
  const isPhone=chosen.id==="iphone";
-
- $("memoryOptions").innerHTML=chosen.variants.map(v=>
- `<button class="${v===chosenVariant?'selected':''}" onclick="chooseVariant('${v}')">${v}</button>`
- ).join("");
 
  if(isPhone){
   const model=getIphoneModel(chosenVariant);
@@ -333,12 +535,16 @@ function refreshOptions(){
   const price=getPrice(model,chosenCapacity);
   $("modalPrice").innerHTML=priceBox(price.rub,price.kzt,"Стоимость выбранной модели");
  }else{
-  $("capacityOptions").innerHTML="";
+  $("memoryOptions").innerHTML=chosen.variants.map(v=>
+   `<button class="${v===chosenVariant?'selected':''}" onclick="chooseVariant('${v}')">${v}</button>`
+  ).join("");
   $("modalPrice").innerHTML='<div class="price-box"><div class="price-box-title">Стоимость</div><div class="price-value">Уточняется менеджером</div></div>';
  }
 
  $("colorOptions").innerHTML=chosen.colors.map(v=>
- `<button class="${v===chosenColor?'selected':''}" onclick="chooseColor('${v}')">${v}</button>`
+  `<button class="color-option ${v===chosenColor?'selected':''}" onclick="chooseColor('${v}')">
+   <span class="color-dot" style="background:${colorHex(v)}"></span>${v}
+  </button>`
  ).join("");
 }
 
@@ -388,6 +594,7 @@ function renderCart(){
   const price=p.priceRub!==null&&p.priceRub!==undefined
    ?priceBox(p.priceRub,p.priceKzt,"Цена товара")
    :'<div class="price-box"><div class="price-box-title">Стоимость</div><div class="price-value">Уточняется</div></div>';
+
   return `<div class="cart-row">
    <div><b>${p.name}</b><small>${detail}</small>${price}</div>
    <div class="qty">
