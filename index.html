@@ -1,1 +1,131 @@
-
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#08090d">
+<title>Apple Store Kazakhstan</title>
+<style>
+:root{--bg:#08090d;--panel:#12141b;--panel2:#191c25;--line:#292d39;--muted:#9ca3b4;--text:#f5f6fa;--accent:#d9e1ff;--blue:#8ea9ff}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#222a43 0,transparent 45%),var(--bg);color:var(--text);font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+button,input,select,textarea{font:inherit}button{cursor:pointer}.wrap{max-width:1120px;margin:auto;padding:0 18px 60px}
+header{padding:22px 0 18px;display:flex;align-items:center;justify-content:space-between;gap:15px;border-bottom:1px solid #ffffff12}
+.brand{display:flex;align-items:center;gap:11px}.logo{width:42px;height:42px;border-radius:14px;background:linear-gradient(145deg,#f4f6ff,#8999c6);color:#111;display:grid;place-items:center;font-size:23px;font-weight:800}.brand strong{display:block;letter-spacing:1.5px;font-size:14px}.brand small{color:var(--muted)}
+.cart-top{border:1px solid var(--line);background:var(--panel);color:white;border-radius:13px;padding:10px 14px}.count{background:#e8edff;color:#10131c;border-radius:20px;padding:2px 7px;font-size:12px;margin-left:5px}
+.hero{padding:38px 0 25px}.eyebrow{color:#aab9ee;text-transform:uppercase;letter-spacing:2px;font-size:11px}.hero h1{font-size:clamp(30px,6vw,54px);line-height:1.04;letter-spacing:-1.7px;margin:10px 0}.hero p{color:var(--muted);max-width:570px;margin:0}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0}.search{flex:1;min-width:190px;background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:13px 15px;color:white;outline:none}.search:focus{border-color:#778fdf}
+.filters{display:flex;gap:8px;overflow:auto;padding-bottom:5px}.filter{white-space:nowrap;border:1px solid var(--line);background:var(--panel);color:#c4c9d5;padding:9px 13px;border-radius:30px}.filter.active{background:#e9edff;color:#111522;border-color:#e9edff}
+.grid{display:grid;grid-template-columns:repeat( auto-fit,minmax(220px,1fr));gap:14px;margin-top:17px}
+.card{background:linear-gradient(160deg,#171a23,#101219);border:1px solid var(--line);border-radius:19px;padding:13px;min-width:0}
+.visual{height:155px;border-radius:14px;background:radial-gradient(circle at 50% 35%,#313a55,#171b27 65%);display:grid;place-items:center;font-size:65px;position:relative;overflow:hidden}
+.visual:after{content:"";position:absolute;width:125px;height:125px;border:1px solid #ffffff18;border-radius:50%}
+.card h3{font-size:16px;margin:13px 0 5px}.desc{color:var(--muted);font-size:12px;min-height:34px}.price{font-size:17px;font-weight:700;margin:12px 0}.price small{font-size:11px;color:var(--muted);font-weight:400}
+.primary,.secondary{border:0;border-radius:12px;padding:12px 14px;font-weight:650}.primary{background:#e9edff;color:#101522}.secondary{background:#252a38;color:#edf0ff;border:1px solid #343a4b}.card .primary{width:100%}
+.section-title{display:flex;justify-content:space-between;align-items:end;margin-top:28px}.section-title h2{margin:0;font-size:22px}.section-title span{color:var(--muted);font-size:12px}
+.cart-panel{margin-top:28px;background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:18px}.cart-panel h2{margin:0 0 12px}.empty{color:var(--muted);padding:10px 0}.cart-row{display:flex;justify-content:space-between;gap:10px;padding:11px 0;border-bottom:1px solid var(--line)}.cart-row small{display:block;color:var(--muted)}.qty{display:flex;align-items:center;gap:8px}.qty button{background:#252a38;border:0;color:white;border-radius:8px;width:27px;height:27px}.total{display:flex;justify-content:space-between;font-size:18px;font-weight:750;margin:16px 0}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:15px}.field{width:100%;background:#0c0e14;border:1px solid var(--line);border-radius:11px;padding:12px;color:white;outline:none}.field.full{grid-column:1/-1}textarea.field{min-height:75px;resize:vertical}.hint{color:var(--muted);font-size:12px;margin:10px 0}.status{margin-top:12px;font-size:13px}.success{color:#9de4b4}.error{color:#ff9c9c}
+footer{color:#747c8e;font-size:12px;text-align:center;padding:30px 0 10px}
+.modal{position:fixed;inset:0;background:#000b;display:none;align-items:center;justify-content:center;padding:18px;z-index:10}.modal.show{display:flex}.modal-box{background:#151923;border:1px solid var(--line);border-radius:20px;padding:20px;max-width:440px;width:100%;max-height:90vh;overflow:auto}.modal-head{display:flex;justify-content:space-between;align-items:center}.close{background:#292e3b;color:white;border:0;border-radius:9px;padding:7px 11px}.option{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 15px}.option button{border:1px solid var(--line);background:#202431;color:white;padding:8px 11px;border-radius:10px}.option button.selected{border-color:#a9baff;background:#303b5b}
+@media(max-width:560px){.wrap{padding-left:14px;padding-right:14px}.hero{padding-top:29px}.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.visual{height:135px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.card{padding:10px}.visual{font-size:52px}.card h3{font-size:14px}.desc{font-size:11px}.price{font-size:14px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+ <div class="brand"><div class="logo"></div><div><strong>APPLE STORE</strong><small>Казахстан · техника Apple</small></div></div>
+ <button class="cart-top" onclick="document.querySelector('#cart').scrollIntoView({behavior:'smooth'})">Корзина <span class="count" id="topCount">0</span></button>
+</header>
+<section class="hero">
+ <div class="eyebrow">Технологии. Стиль. Удобство.</div>
+ <h1>Выбирай своё<br>устройство Apple.</h1>
+ <p>Каталог техники Apple. Добавь товары в корзину и отправь заявку — мы свяжемся с тобой, уточним наличие и поможем с заказом.</p>
+</section>
+<div class="toolbar"><input class="search" id="search" placeholder="Поиск по каталогу..." oninput="render()"></div>
+<div class="filters" id="filters"></div>
+<div class="section-title"><h2>Каталог</h2><span id="productCount"></span></div>
+<div class="grid" id="products"></div>
+<section class="cart-panel" id="cart">
+ <h2>Твоя корзина</h2><div id="cartItems" class="empty">Пока здесь пусто. Выбери товары из каталога.</div>
+ <div class="total"><span>Итого</span><span id="total">Уточняется</span></div>
+ <div class="hint">Цены и наличие подтвердит менеджер после получения заявки.</div>
+ <h3>Контактные данные</h3>
+ <div class="form-grid">
+  <input class="field" id="customerName" placeholder="Твоё имя *" autocomplete="name">
+  <input class="field" id="customerPhone" placeholder="Номер телефона *" type="tel" autocomplete="tel">
+  <input class="field full" id="customerCity" placeholder="Город *">
+  <textarea class="field full" id="customerNote" placeholder="Комментарий к заказу (необязательно)"></textarea>
+ </div>
+ <button class="primary" style="width:100%;margin-top:12px" onclick="submitOrder()">Отправить заявку</button>
+ <div id="status" class="status" role="status"></div>
+</section>
+<footer>Apple Store Kazakhstan · Заявка не является оплатой или подтверждением наличия.</footer>
+</div>
+<div class="modal" id="modal" onclick="if(event.target===this)closeModal()"><div class="modal-box">
+ <div class="modal-head"><h2 id="modalTitle">Выбор товара</h2><button class="close" onclick="closeModal()">Закрыть</button></div>
+ <p class="hint" id="modalDesc"></p><strong>Память / вариант</strong><div class="option" id="memoryOptions"></div>
+ <strong>Цвет</strong><div class="option" id="colorOptions"></div>
+ <button class="primary" style="width:100%" onclick="addConfigured()">Добавить в корзину</button>
+</div></div>
+<script>
+const API_URL = "PASTE_CLOUDFLARE_WORKER_URL_HERE";
+const CATEGORIES=["Все","iPhone","MacBook","AirPods","Apple Watch","iPad","Аксессуары"];
+const catalog=[
+ {id:"iphone",name:"iPhone",cat:"iPhone",icon:"📱",desc:"Актуальные модели iPhone. Выбери модель, память и цвет.",variants:["iPhone 17 Pro Max","iPhone 17 Pro","iPhone 17","iPhone 16"],colors:["Чёрный","Серебристый","Титановый","Другой"]},
+ {id:"macbook",name:"MacBook",cat:"MacBook",icon:"💻",desc:"Ноутбуки Apple для работы, учёбы и творчества.",variants:["MacBook Air","MacBook Pro","Уточнить модель"],colors:["Серебристый","Чёрный","Другой"]},
+ {id:"airpods",name:"AirPods",cat:"AirPods",icon:"🎧",desc:"Наушники Apple. Уточним поколение и комплектацию.",variants:["AirPods 4","AirPods 4 с ANC","AirPods Pro","Уточнить модель"],colors:["Белый","Другой"]},
+ {id:"watch",name:"Apple Watch",cat:"Apple Watch",icon:"⌚",desc:"Умные часы Apple. Выбери серию и размер.",variants:["Apple Watch SE","Apple Watch Series","Apple Watch Ultra","Уточнить модель"],colors:["Чёрный","Серебристый","Другой"]},
+ {id:"ipad",name:"iPad",cat:"iPad",icon:"▣",desc:"Планшеты Apple для развлечений и продуктивности.",variants:["iPad","iPad Air","iPad Pro","iPad mini"],colors:["Серебристый","Чёрный","Другой"]},
+ {id:"accessories",name:"Аксессуары",cat:"Аксессуары",icon:"🔌",desc:"Зарядные устройства, кабели, чехлы и другие аксессуары.",variants:["Зарядное устройство","Кабель","Чехол","Другое"],colors:["Белый","Чёрный","Другой"]}
+];
+let category="Все",cart=[],chosen=null,chosenVariant="",chosenColor="";
+const $=id=>document.getElementById(id);
+function money(n){return new Intl.NumberFormat("ru-RU").format(n)+" ₸"}
+function renderFilters(){$("filters").innerHTML=CATEGORIES.map(c=>`<button class="filter ${c===category?'active':''}" onclick="category='${c}';renderFilters();render()">${c}</button>`).join("")}
+function render(){
+ const q=$("search").value.toLowerCase();
+ const items=catalog.filter(p=>(category==="Все"||p.cat===category)&&(p.name+" "+p.desc+" "+p.variants.join(" ")).toLowerCase().includes(q));
+ $("productCount").textContent=items.length+" категорий";
+ $("products").innerHTML=items.map(p=>`<article class="card"><div class="visual">${p.icon}</div><h3>${p.name}</h3><div class="desc">${p.desc}</div><div class="price">Цена по запросу <small>₸</small></div><button class="primary" onclick="openProduct('${p.id}')">Выбрать</button></article>`).join("")||'<p class="hint">Ничего не найдено.</p>';
+}
+function openProduct(id){
+ chosen=catalog.find(p=>p.id===id);chosenVariant=chosen.variants[0];chosenColor=chosen.colors[0];
+ $("modalTitle").textContent=chosen.name;$("modalDesc").textContent=chosen.desc;
+ $("memoryOptions").innerHTML=chosen.variants.map(v=>`<button class="${v===chosenVariant?'selected':''}" onclick="chosenVariant='${v}';refreshOptions()">${v}</button>`).join("");
+ $("colorOptions").innerHTML=chosen.colors.map(v=>`<button class="${v===chosenColor?'selected':''}" onclick="chosenColor='${v}';refreshOptions()">${v}</button>`).join("");
+ $("modal").classList.add("show");
+}
+function refreshOptions(){
+ $("memoryOptions").innerHTML=chosen.variants.map(v=>`<button class="${v===chosenVariant?'selected':''}" onclick="chosenVariant='${v}';refreshOptions()">${v}</button>`).join("");
+ $("colorOptions").innerHTML=chosen.colors.map(v=>`<button class="${v===chosenColor?'selected':''}" onclick="chosenColor='${v}';refreshOptions()">${v}</button>`).join("");
+}
+function closeModal(){$("modal").classList.remove("show")}
+function addConfigured(){cart.push({id:chosen.id,name:chosen.name,variant:chosenVariant,color:chosenColor});closeModal();renderCart()}
+function renderCart(){
+ $("topCount").textContent=cart.length;
+ $("cartItems").className=cart.length?"":"empty";
+ $("cartItems").innerHTML=cart.length?cart.map((p,i)=>`<div class="cart-row"><div><b>${p.name}</b><small>${p.variant} · ${p.color}</small></div><div class="qty"><button onclick="changeQty(${i},-1)">−</button><button onclick="changeQty(${i},1)">+</button></div></div>`).join(""):"Пока здесь пусто. Выбери товары из каталога.";
+ $("total").textContent=cart.length?"Цена по запросу":"—";
+}
+function changeQty(i,d){if(d<0)cart.splice(i,1);else cart.push({...cart[i]});renderCart()}
+function telegramInitData(){return window.Telegram?.WebApp?.initData||""}
+async function submitOrder(){
+ const status=$("status");status.className="status";status.textContent="";
+ if(!cart.length){status.classList.add("error");status.textContent="Сначала добавь товар в корзину.";return}
+ const name=$("customerName").value.trim(),phone=$("customerPhone").value.trim(),city=$("customerCity").value.trim();
+ if(!name||!phone||!city){status.classList.add("error");status.textContent="Заполни имя, телефон и город.";return}
+ if(API_URL.includes("PASTE_CLOUDFLARE")){status.classList.add("error");status.textContent="Магазин ещё не подключён к серверу заказов. Настрой Worker и вставь его URL в index.html.";return}
+ const payload={name,phone,city,note:$("customerNote").value.trim(),items:cart,initData:telegramInitData()};
+ const btn=document.querySelector("#cart .primary");btn.disabled=true;btn.textContent="Отправляем...";
+ try{
+  const r=await fetch(API_URL.replace(/\/$/,"")+"/api/order",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)});
+  const data=await r.json();if(!r.ok)throw new Error(data.error||"Не удалось отправить заявку");
+  status.classList.add("success");status.textContent="Заявка отправлена! Мы свяжемся с тобой.";
+  cart=[];renderCart();$("customerNote").value="";
+ }catch(e){status.classList.add("error");status.textContent="Ошибка: "+e.message}
+ finally{btn.disabled=false;btn.textContent="Отправить заявку"}
+}
+renderFilters();render();renderCart();
+if(window.Telegram?.WebApp){Telegram.WebApp.ready();Telegram.WebApp.expand()}
+</script>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+</body></html>
